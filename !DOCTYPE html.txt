@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Digital Love Letter 💌</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(#ff9a9e,#fad0c4);
+text-align:center;
+padding:40px;
+}
+
+h1{
+color:#fff;
+}
+
+.container{
+background:white;
+padding:20px;
+border-radius:15px;
+width:400px;
+margin:auto;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+textarea{
+width:100%;
+height:150px;
+border-radius:10px;
+padding:10px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+button{
+margin-top:10px;
+padding:10px 20px;
+border:none;
+border-radius:10px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#e63950;
+}
+
+#status{
+margin-top:15px;
+font-weight:bold;
+color:#ff4d6d;
+}
+
+.heart{
+font-size:30px;
+animation: float 2s infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>💌 Digital Love Letter</h1>
+
+<div class="container">
+
+<div class="heart">❤️</div>
+
+<textarea id="letter" placeholder="Write your love letter here..."></textarea>
+
+<br>
+
+<button onclick="saveLetter()">Save</button>
+<button onclick="sendLetter()">Send</button>
+
+<p id="status"></p>
+
+</div>
+
+<script>
+
+function saveLetter(){
+let text=document.getElementById("letter").value;
+localStorage.setItem("loveLetter",text);
+document.getElementById("status").innerHTML="💾 Letter saved!";
+}
+
+function sendLetter(){
+let text=document.getElementById("letter").value;
+
+if(text===""){
+document.getElementById("status").innerHTML="Write something first!";
+}
+else{
+document.getElementById("status").innerHTML="💖 Your love letter was sent!";
+}
+}
+
+window.onload=function(){
+let saved=localStorage.getItem("loveLetter");
+if(saved){
+document.getElementById("letter").value=saved;
+}
+}
+
+</script>
+
+</body>
+</html>
